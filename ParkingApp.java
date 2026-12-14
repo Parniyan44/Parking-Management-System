@@ -2,24 +2,24 @@ package final_project;
 import java.io.*;
 import java.util.*;
 
-// ===================== Enum =====================
+//Enum 
 enum VehicleType {
     CAR, MOTORCYCLE
 }
 
-// ===================== Custom exception =====================
+//Custom exception 
 class ParkingException extends Exception {
     public ParkingException(String message) {
         super(message);
     }
 }
 
-// ===================== Interface =====================
+//Interface
 interface Payable {
     double calculateFee(long hours);
 }
 
-// ===================== Abstract class =====================
+//  Abstract class 
 abstract class Vehicle implements Payable {
     private String plateNumber;
     private String ownerName;
@@ -83,7 +83,7 @@ class Motorcycle extends Vehicle {
     }
 }
 
-// ===================== ParkingSlot =====================
+// ParkingSlot
 class ParkingSlot {
     private int slotNumber;
     private Vehicle vehicle;   // null means free
@@ -108,7 +108,7 @@ class ParkingSlot {
     }
 }
 
-// ===================== ParkingRecord =====================
+//  ParkingRecord 
 class ParkingRecord {
     private Vehicle vehicle;
     private int slotNumber;
@@ -158,7 +158,7 @@ class ParkingRecord {
     }
 }
 
-// ===================== ParkingSystem =====================
+//  ParkingSystem 
 class ParkingSystem {
     private static final String FILE_NAME = "parking_records.txt";
     private static final long MS_PER_HOUR = 60L * 60 * 1000;
@@ -274,7 +274,7 @@ class ParkingSystem {
         }
     }
 
-    // ---------- File handling ----------
+    // File handling
     private void saveRecords() {
         BufferedWriter bw = null;
         try {
@@ -335,7 +335,7 @@ class ParkingSystem {
     }
 }
 
-// ===================== Main / Menu =====================
+// Main / Menu 
 public class ParkingApp {
     private static Scanner sc = new Scanner(System.in);
 
